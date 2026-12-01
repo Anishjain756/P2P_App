@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="CampusConnect — a private, peer-to-peer student exchange." />
+  <title>CampusConnect — Student Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="CampusConnect home">
+        <span class="brand-mark">C</span><span>campus<span class="brand-light">connect</span></span>
+      </a>
+      <div class="workspace-label">YOUR CAMPUS</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="feed"><span>⌂</span> Community feed</button>
+        <button class="nav-item" data-view="books"><span>▤</span> Book exchange</button>
+        <button class="nav-item" data-view="lost"><span>⌕</span> Lost & found</button>
+        <button class="nav-item" data-view="doubts"><span>✳</span> Doubt board</button>
+      </nav>
+      <div class="sidebar-card">
+        <div class="live-dot"></div>
+        <div><strong>Peer network</strong><small id="network-status">Not connected</small></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="avatar avatar-small" id="side-avatar">A</div>
+        <div class="profile-copy"><strong id="side-name">Student</strong><small>On this device</small></div>
+        <button class="icon-button" id="settings-open" title="Profile settings">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">C</span> CampusConnect</div>
+        <div class="breadcrumb">Student community <span>/</span> <strong id="page-title">Community feed</strong></div>
+        <div class="top-actions">
+          <span class="privacy-pill"><span class="live-dot"></span> Peer-to-peer private</span>
+          <button class="avatar" id="profile-button" title="Edit profile">A</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow">YOUR CAMPUS, CONNECTED</p>
+          <h1 id="welcome-title">Good morning, Student <span>✦</span></h1>
+          <p class="muted">Share what you know. Find what you need. Help each other grow.</p>
+        </div>
+        <button class="primary-button" id="new-post-top"><span>＋</span> Create a post</button>
+      </section>
+
+      <section class="network-panel">
+        <div class="network-icon">⌁</div>
+        <div class="network-copy">
+          <strong id="room-heading">Your private campus room</strong>
+          <span id="room-subtitle">Create or join a room to exchange posts directly with classmates.</span>
+        </div>
+        <div class="room-controls">
+          <input id="room-input" aria-label="Room name" placeholder="Enter room code" maxlength="48" />
+          <button class="dark-button" id="join-room">Join room</button>
+          <button class="outline-button" id="copy-invite" disabled>Copy invite</button>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="feed-column">
+          <div class="section-heading">
+            <div><h2 id="feed-heading">Community feed</h2><p class="muted" id="feed-description">Useful things happening around your campus.</p></div>
+            <select id="sort-select" aria-label="Sort posts"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+          </div>
+          <div class="category-tabs" id="category-tabs">
+            <button class="chip selected" data-filter="all">All posts</button>
+            <button class="chip" data-filter="notes">Study notes</button>
+            <button class="chip" data-filter="books">Books</button>
+            <button class="chip" data-filter="lost">Lost & found</button>
+            <button class="chip" data-filter="doubts">Doubts</button>
+            <button class="chip" data-filter="other">Other</button>
+          </div>
+          <div id="feed-list" class="feed-list">
+            <div class="empty-state"><div class="empty-illustration">✦</div><h3>Your campus feed starts here</h3><p>Create a post or join a room to exchange posts directly with peers.</p><button class="primary-button" id="empty-create">Create the first post</button></div>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <div class="side-card room-card">
+            <div class="card-title-row"><h3>Room members</h3><span class="count-badge" id="peer-count">0</span></div>
+            <p class="muted small">Devices currently connected to your room.</p>
+            <div id="peer-list" class="peer-list"><div class="peer-empty">No peers connected yet</div></div>
+            <div class="divider"></div>
+            <div class="room-tip"><span>🔒</span><p><strong>Private by design</strong><br>Posts travel directly between connected devices. No central app database stores them.</p></div>
+          </div>
+          <div class="side-card quick-card">
+            <h3>Quick guide</h3>
+            <div class="guide-step"><span>1</span><p><strong>Choose a name</strong><small>Set your display name in profile settings.</small></p></div>
+            <div class="guide-step"><span>2</span><p><strong>Join the same room</strong><small>Share the room code with your classmates.</small></p></div>
+            <div class="guide-step"><span>3</span><p><strong>Share and sync</strong><small>New posts sync peer-to-peer and save locally.</small></p></div>
+          </div>
+          <div class="storage-note"><span>◉</span> Your local database is stored in this browser.</div>
+        </aside>
+      </div>
+      <footer>CampusConnect <span>·</span> Built for learning, powered by peer-to-peer technology.</footer>
+    </main>
+  </div>
+
+  <dialog id="post-dialog" class="modal">
+    <form id="post-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">COMMUNITY CONTRIBUTION</p><h2>Create a post</h2></div><button type="button" class="close-button" data-close="post-dialog">×</button></div>
+      <label>Post category<select id="post-category" required><option value="notes">Study notes</option><option value="books">Book exchange</option><option value="lost">Lost & found</option><option value="doubts">Academic doubt</option><option value="other">Other</option></select></label>
+      <label>Title<input id="post-title" required maxlength="90" placeholder="e.g. DBMS unit 2 handwritten notes" /></label>
+      <label>Description<textarea id="post-body" required maxlength="1200" rows="5" placeholder="Add useful details, condition, location or what kind of help you need…"></textarea></label>
+      <label>Contact / response hint <span class="optional">(optional)</span><input id="post-contact" maxlength="100" placeholder="e.g. Reply here or meet at library" /></label>
+      <div class="modal-actions"><button type="button" class="outline-button" data-close="post-dialog">Cancel</button><button class="primary-button" type="submit">Publish to room</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profile-dialog" class="modal compact-modal">
+    <form id="profile-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">YOUR PROFILE</p><h2>Make it yours</h2></div><button type="button" class="close-button" data-close="profile-dialog">×</button></div>
+      <label>Display name<input id="display-name" maxlength="32" required placeholder="Your name" /></label>
+      <p class="form-hint">This name is shared with peers in your current room. It is not verified identity.</p>
+      <div class="modal-actions"><button class="primary-button" type="submit">Save profile</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
